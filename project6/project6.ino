@@ -49,7 +49,14 @@ static uint16_t myCount = 0;
 unsigned long updateTime;
 unsigned long updatePeriod = UPDATE_PERIOD_MIN * 60 * 1000;
 
-
+void displaySplashScreen();
+void statusMessage(const char *message, uint16_t color);
+void displayTopReading(const char *message);
+void displaySensorLabels();
+void displaySensorValues(float temperature, float humidity, uint16_t light);
+void configureWioE5();
+static bool at_send_check_response(const char *ptrAck, int respTimeoutMs, const char *ptrCmd);
+static bool recv_parse(char *ptrMsg, int *pPort, int *pData, int *pRssi, int *pSnr);
 
 void setup() {
   tft.begin();
